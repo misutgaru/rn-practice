@@ -1,45 +1,30 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import { ActivityIndicator, Button, Image, Text, TouchableOpacity, View } from 'react-native';
+import {styled} from 'styled-components/native';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+const Card = styled.View`
+  border-radius: 12px;
+  margin: 5%;
+  padding: 5%;
+  background-color: #ffff00;
+`
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
+const App = () => {
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
-}
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
+    <View>
+      <Text>Hello World!</Text>
+      <Card>
+        <Text style={{fontSize: 22}}>Title</Text>
+        <Text>This is a description2</Text>
+      </Card>
+      <Image source={{uri: 'https://reactnative.dev/img/homepage/dissection.png'}}
+             style={{width: '50%', height: '50%'}} />
+      <Button title={'This is a simple Button'} />
+      <TouchableOpacity onPress={() => console.log('absf')}>
+        <Text>This is a Touchable.</Text>
+      </TouchableOpacity>
+      <ActivityIndicator size={'large'} color={'pink'} />
     </View>
-  );
+  )
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
 
 export default App;
